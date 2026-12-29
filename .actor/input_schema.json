@@ -1,0 +1,132 @@
+{
+  "title": "Google News RSS Pro Input",
+  "description": "Extract structured articles from Google News official public RSS XML feeds with zero proxies. Search keywords (with optional when:1d/7d/30d time windows), pull category topics, monitor breaking news incrementally with stateKey, and inspect publisher analytics.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search Queries",
+      "type": "array",
+      "description": "Keyword search queries for Google News RSS (supports operators like exact quotes, OR, site:, and when:1d / when:7d / when:30d).",
+      "editor": "stringList",
+      "maxItems": 25,
+      "prefill": ["OpenAI"],
+      "example": ["OpenAI", "AI regulation when:7d"]
+    },
+    "topics": {
+      "title": "News Topics",
+      "type": "array",
+      "description": "Official Google News section topics to fetch (WORLD, BUSINESS, TECHNOLOGY, SCIENCE, HEALTH, SPORTS, ENTERTAINMENT, NATION).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "WORLD",
+          "BUSINESS",
+          "TECHNOLOGY",
+          "SCIENCE",
+          "HEALTH",
+          "SPORTS",
+          "ENTERTAINMENT",
+          "NATION"
+        ]
+      },
+      "maxItems": 8,
+      "prefill": ["TECHNOLOGY"]
+    },
+    "when": {
+      "title": "Time Window (when)",
+      "type": "string",
+      "description": "Optional default recency window appended to keyword queries that do not already contain a when: operator (e.g. 1h, 1d, 7d, 30d).",
+      "editor": "textfield",
+      "pattern": "^((when:)?\\d+[hdmy])?$",
+      "example": "7d"
+    },
+    "includeTopHeadlines": {
+      "title": "Include Top Headlines",
+      "type": "boolean",
+      "description": "Also fetch the main Google News Top Headlines RSS feed (/rss). Automatically enabled when neither queries nor topics are provided.",
+      "default": false
+    },
+    "language": {
+      "title": "Language (hl)",
+      "type": "string",
+      "description": "Google News UI/feed language code (hl parameter), e.g. en-US, en-GB, es-419, fr, de, ja.",
+      "editor": "textfield",
+      "default": "en-US",
+      "prefill": "en-US"
+    },
+    "country": {
+      "title": "Country (gl)",
+      "type": "string",
+      "description": "2-letter ISO country/edition code (gl parameter), e.g. US, GB, CA, AU, DE, FR, JP.",
+      "editor": "textfield",
+      "default": "US",
+      "prefill": "US"
+    },
+    "ceid": {
+      "title": "Edition ID (ceid)",
+      "type": "string",
+      "description": "Optional explicit Google News edition identifier (ceid parameter, e.g. US:en). Derived automatically from country and language when omitted.",
+      "editor": "textfield",
+      "example": "US:en"
+    },
+    "maxArticlesPerQuery": {
+      "title": "Max Articles per Query / Topic",
+      "type": "integer",
+      "description": "Maximum number of articles to extract per individual search query, topic, or top-headlines feed (Google News RSS returns up to ~100 items per feed).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxArticles": {
+      "title": "Max Total Articles",
+      "type": "integer",
+      "description": "Hard cap on total articles delivered across the entire run (including deduplication).",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "deduplicate": {
+      "title": "Deduplicate Across Feeds",
+      "type": "boolean",
+      "description": "Deduplicate articles across multiple queries and topics using articleId/guid.",
+      "default": true
+    },
+    "resolveRedirectUrl": {
+      "title": "Resolve Redirect URL (Opt-In)",
+      "type": "boolean",
+      "description": "Opt-in: attempt SSRF-hardened HEAD redirect inspection on news.google.com links to capture an HTTP 3xx Location target without connecting to third-party hosts. Note: modern Google News CBMi... links often return an HTTP 200 HTML/JS shell instead of a 302 redirect, leaving resolvedUrl null. Off by default for maximum speed.",
+      "default": false
+    },
+    "stateKey": {
+      "title": "Incremental State Key",
+      "type": "string",
+      "description": "Optional key stored in the persistent named Apify Key-Value Store ('google-news-rss-pro-state') in batch mode to track previously delivered articleIds and annotate diffStatus ('new' | 'seen') across scheduled runs. Reserved keys (RUN_SUMMARY, QUERY_SUMMARIES, INPUT) are rejected. Disabled in multi-tenant Standby mode.",
+      "editor": "textfield",
+      "example": "openai-breaking-news"
+    },
+    "onlyNew": {
+      "title": "Emit Only New Articles",
+      "type": "boolean",
+      "description": "When stateKey is set, deliver and bill only articles not seen in previous runs.",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent RSS feed requests.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 6
+    },
+    "requestDelayMs": {
+      "title": "Request Delay (ms)",
+      "type": "integer",
+      "description": "Minimum polite delay between outbound RSS requests.",
+      "default": 150,
+      "minimum": 0,
+      "maximum": 5000
+    }
+  }
+}

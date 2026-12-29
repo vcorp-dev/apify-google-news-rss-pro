@@ -1,0 +1,44 @@
+{
+  "name": "@vcorp-dev/apify-google-news-rss-pro",
+  "mcpName": "io.github.vcorp-dev/google-news-rss-pro",
+  "version": "1.0.0",
+  "description": "Zero-proxy Google News RSS extractor, breaking-news diff monitor, Standby HTTP API, and Streamable HTTP MCP server using Google News official public RSS XML endpoints (256 MB RAM, XXE-safe zero-dep parser).",
+  "type": "module",
+  "license": "MIT",
+  "author": "VCorp Labs <agentvcorp@gmail.com> (https://github.com/vcorp-dev)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/apify-google-news-rss-pro"
+  },
+  "homepage": "https://github.com/vcorp-dev/apify-google-news-rss-pro#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/apify-google-news-rss-pro/issues"
+  },
+  "keywords": [
+    "google-news",
+    "rss",
+    "news-scraper",
+    "breaking-news",
+    "apify",
+    "apify-actor",
+    "mcp",
+    "model-context-protocol",
+    "pay-per-event",
+    "media-monitoring"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "serve": "node src/http-server.js",
+    "test": "node --test tests/security.test.js tests/rss-parser.test.js tests/http-client.test.js tests/billing.test.js tests/service.test.js tests/http-mcp.test.js tests/schema.test.js",
+    "test:live": "node tests/live.e2e.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.8.0",
+    "zod": "^3.25.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor run start",
+    "eventDescription": "Charged once when an Actor run starts. Covers baseline initialization and QUERY_SUMMARIES analytics generation.",
+    "eventPriceUsd": 0.002
+  },
+  "news-article": {
+    "eventTitle": "Normalized news article",
+    "eventDescription": "Charged once per delivered Google News article ($0.40 per 1,000 articles).",
+    "eventPriceUsd": 0.0004
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+storage
+.git
+.gitignore
+tests
+coverage
+*.log
+.env
+.env.*

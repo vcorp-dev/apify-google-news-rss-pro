@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "google-news-rss-pro",
+  "title": "Google News RSS Pro — Zero-Proxy News Extractor & MCP",
+  "description": "Zero-proxy Google News RSS extractor & Streamable HTTP MCP server (256 MB RAM). Keyword search (when:1d/7d/30d), 8 topics, multi-locale feeds, XXE-safe XML parsing, breaking-news diffing, publisher analytics, and opt-in SSRF-safe redirect checks.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": true,
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

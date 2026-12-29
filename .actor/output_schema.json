@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google News RSS Pro Output",
+  "properties": {
+    "articles": {
+      "type": "string",
+      "title": "Normalized News Articles",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "querySummaries": {
+      "type": "string",
+      "title": "Query & Topic Summaries",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/QUERY_SUMMARIES"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

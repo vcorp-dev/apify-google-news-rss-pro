@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/google-news-rss-pro",
+  "title": "Google News RSS Pro MCP Server",
+  "description": "Zero-proxy Google News keyword search (with when:1d/7d/30d windows), topic headlines, publisher analytics, and incremental breaking-news diffing over Streamable HTTP MCP.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/vcorp-dev/apify-google-news-rss-pro",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--google-news-rss-pro.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token (Bearer <APIFY_TOKEN>) required for Apify Standby access.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

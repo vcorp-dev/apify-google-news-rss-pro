@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "articleId": { "type": "string" },
+      "guid": { "type": "string" },
+      "title": { "type": "string" },
+      "cleanTitle": { "type": "string" },
+      "sourceName": { "type": ["string", "null"] },
+      "sourceUrl": { "type": ["string", "null"] },
+      "googleNewsUrl": { "type": ["string", "null"] },
+      "resolvedUrl": { "type": ["string", "null"] },
+      "publishedAt": { "type": ["string", "null"] },
+      "snippet": { "type": "string" },
+      "query": { "type": ["string", "null"] },
+      "topic": { "type": ["string", "null"] },
+      "language": { "type": "string" },
+      "country": { "type": "string" },
+      "diffStatus": { "type": ["string", "null"] },
+      "fetchedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Google News Articles Overview",
+      "transformation": {
+        "fields": [
+          "cleanTitle",
+          "sourceName",
+          "publishedAt",
+          "query",
+          "topic",
+          "diffStatus",
+          "snippet",
+          "googleNewsUrl",
+          "sourceUrl",
+          "language",
+          "country",
+          "articleId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "cleanTitle": { "label": "Headline", "format": "text" },
+          "sourceName": { "label": "Publisher", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "text" },
+          "query": { "label": "Query", "format": "text" },
+          "topic": { "label": "Topic", "format": "text" },
+          "diffStatus": { "label": "Diff", "format": "text" },
+          "snippet": { "label": "Snippet", "format": "text" },
+          "googleNewsUrl": { "label": "Google News URL", "format": "link" },
+          "sourceUrl": { "label": "Publisher URL", "format": "link" },
+          "language": { "label": "Language", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "articleId": { "label": "Article ID", "format": "text" }
+        }
+      }
+    }
+  }
+}
